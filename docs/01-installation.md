@@ -1,159 +1,97 @@
-# ⚡ INSTALLATION - YTM GODAS DEV V3 FIREBOT
+# Installation
 
-⚠️ IMPORTANT :  
-Suivre les étapes dans l’ordre.
+## 1. YouTube Music
 
----
+1. Installe l'application depuis sa [page officielle](https://github.com/pear-devs/pear-desktop/releases) et connecte ton compte.
+2. Ouvre **Extensions > Serveur API** et active-le. Laisse le port **26538**.
+3. Redémarre l'application et lance une musique.
 
-## 1. Lancer YouTube Music Desktop
+## 2. Firebot
 
-Lancer :
+1. Télécharge [`godas-song-request.js`](https://github.com/jrushengodas/YTM-GODAS-FIREBOT/releases/latest/download/godas-song-request.js). Si ton navigateur hésite, choisis **Conserver**.
+2. Dans Firebot, ouvre **Settings > Plugins & Scripts** et clique sur **Enable**.
+3. Clique sur **Install From File** et choisis le fichier.
+4. Les réglages s'affichent. Laisse-les comme ça pour commencer, puis clique sur **Save**.
+5. Connecte Firebot à Twitch avec le bouton rouge en bas à gauche.
 
-```text
-YouTube Music Desktop.exe
+Les commandes sont créées toutes seules. Tu les retrouves dans **Commands > System Commands**.
+
+**Tu as déjà la V3 ?** Désactive le minuteur « GODAS WATCHER » (menu **Time-Based**) et les anciennes commandes. Tu n'as plus besoin de clé Google.
+
+**Mettre à jour le plugin :** retire l'ancien (menu **⋮** à droite de **Configure**), puis installe le nouveau fichier. Remets ensuite tes réglages si tu les avais changés. Les demandes en attente sont gardées.
+
+## 3. Vérification
+
+Tape `!godasytm` dans ton chat. Si YouTube Music affiche une fenêtre, clique sur **Autoriser**. La page de contrôle s'ouvre : un ♠ veut dire que c'est bon, un ♦ rouge t'explique quoi corriger.
+
+## 4. Points de chaîne (facultatif)
+
+Tape `!godasytm points` avec ton compte de streamer. Le plugin crée les 4 récompenses sur ta chaîne :
+
+| Récompense | Prix de départ |
+|---|---|
+| 🎵 Demander une musique | 200 |
+| ⚡ Musique prioritaire | 500 |
+| 🔥 Ma musique tout de suite | 1000 |
+| ⏭️ Passer la musique | 300 |
+
+Change les prix et les noms dans Firebot, menu **Power-Ups & Rewards**. Une récompense créée sur le site de Twitch ne peut pas être remboursée par Firebot : laisse le plugin les créer.
+
+### Réglages
+
+**Settings > Plugins & Scripts > Configure** :
+
+| Réglage | Départ |
+|---|---|
+| Durée max d'une musique (minutes) | 12 |
+| Demandes en attente par viewer (0 = sans limite) | 3 |
+| Noms des 4 récompenses | ceux du tableau |
+| Dossier de ton visuel | vide |
+| Port du Serveur API de YouTube Music | 26538 |
+| Adresse de YouTube Music | 127.0.0.1 |
+
+Les changements s'appliquent dès que tu cliques sur **Save**.
+
+## 5. Affichage OBS (facultatif)
+
+**Avec le visuel fourni :** ajoute une **source navigateur** dans OBS avec cette adresse, sans cocher « Fichier local » :
+
+```
+http://localhost:7472/integrations/godas-sr/overlay
 ```
 
----
+**Avec ton propre visuel, deux façons :**
 
-## 2. Activer l’API YouTube Music Desktop
+- dans **Dossier de ton visuel**, choisis le dossier de ta page : le plugin y écrit `nowplaying.json` ;
+- ou lis directement `http://localhost:7472/integrations/godas-sr/nowplaying.json`.
 
-Dans YouTube Music Desktop :
+Le fichier est mis à jour toutes les 5 secondes environ :
 
-```text
-Paramètres → Intégrations → Companion Server
+| Champ | Contenu |
+|---|---|
+| `status` | `PLAYING` ou `PAUSED` |
+| `title`, `artist`, `fullTitle` | titre, artiste, titre complet |
+| `isSongRequest` | `true` si un viewer l'a demandée |
+| `requester` | pseudo du viewer, ou « Playlist aléatoire » |
+| `thumbnail`, `url`, `videoId` | pochette, lien, identifiant YouTube |
+| `elapsed`, `duration` | temps écoulé et durée, en secondes |
+| `elapsedText`, `durationText` | les mêmes, au format `1:23` |
+| `progress` | avancement, de 0 à 100 |
+| `waiting` | nombre de demandes en attente |
+| `updated` | heure de la dernière mise à jour |
+
+Exemple à mettre dans ta page HTML, placée dans le même dossier :
+
+```html
+<div id="titre"></div>
+<script>
+async function maj() {
+  try {
+    const m = await (await fetch("nowplaying.json?t=" + Date.now())).json();
+    document.getElementById("titre").textContent = m.artist + " - " + m.title;
+  } catch (e) {}
+}
+maj();
+setInterval(maj, 1000);
+</script>
 ```
-
-Mettre :
-
-```text
-Activé : Oui
-Hôte : 127.0.0.1
-Port : 26538
-Autorisation : Désactivée / Pas d’autorisation
-```
-
-Redémarrer YouTube Music Desktop après modification.
-
----
-
-## 3. Importer les scripts Firebot
-
-Copier tous les fichiers `.js` dans :
-
-```text
-Firebot/v5/profiles/Main/scripts/
-```
-
-Scripts :
-
-```text
-godas_setup.js
-godas_sr.js
-godas_watcher.js
-godas_song.js
-godas_next.js
-godas_nextsr.js
-godas_playlist.js
-godas_skip.js
-godas_skip_prio.js
-godas_clear.js
-```
-
----
-
-## 4. Créer les commandes Firebot
-
-Créer les commandes suivantes :
-
-```text
-!godasytm
-!sr
-!song
-!next
-!nextsr
-!playlist
-!skip
-!prio
-!clear
-```
-
-Chaque commande doit :
-- lancer le script correspondant
-- puis envoyer :
-
-```text
-$customVariable[ytm_sr_last_message_godas]
-```
-
----
-
-## 5. Configurer le setup
-
-Dans le script setup `godas_setup.js`, renseigner :
-
-```text
-youtubeApiKey1
-youtubeApiKey2
-youtubeApiKey3
-ytmHost
-ytmPort
-```
-
-Valeurs recommandées :
-
-```text
-ytmHost = 127.0.0.1
-ytmPort = 26538
-```
-
----
-
-## 6. Lancer le setup
-
-Dans le chat Twitch :
-
-```text
-!godasytm
-```
-
----
-
-## 7. Créer le Watcher Timer
-
-Dans Firebot :
-
-```text
-Timers → Nouveau Timer
-```
-
-Configuration :
-
-```text
-Nom : GODAS WATCHER
-Interval : 5 secondes
-Enabled : Oui
-```
-
-Ajouter l’effet :
-
-```text
-Run Custom Script → godas_watcher.js
-```
-
----
-
-## 8. Tester le système
-
-```text
-!sr nom musique artiste
-!song
-!next
-!playlist
-!skip
-!prio musique
-!clear
-```
-
----
-
-## ✅ Installation terminée
