@@ -1,329 +1,45 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/jrushengodas/YTM-GODAS-FIREBOT/main/assets/logo.jpg" width="400">
-</p>
+<p align="center"><img src="assets/banniere.png" alt="Song Request V4 par Godas" width="900"></p>
 
-<h1 align="center">YTM Song Request V3.1 - Godas DEV</h1>
+<h1 align="center">Song Request V4</h1>
 
 <p align="center">
-  Advanced YouTube Music Song Request System for Firebot
+  Tes viewers choisissent la musique de ton live, directement dans ton YouTube Music.<br>
+  <b>Aucune clé Google à créer.</b> Pour Firebot 5, par <a href="https://twitch.tv/je_rush_en_godas">je_rush_en_godas</a>.
 </p>
 
-<p align="center">
-  <a href="https://github.com/jrushengodas/YTM-GODAS-FIREBOT/releases/latest/download/YTM-GODAS-FIREBOT.zip">
-    <img src="https://img.shields.io/badge/⬇️_DOWNLOAD-COMPLETE_PACKAGE-00ff99?style=for-the-badge&logo=github&logoColor=white">
-  </a>
-</p>
+<p align="center"><a href="docs/01-installation.md"><b>Installer en 5 minutes</b></a> · <a href="docs/02-commandes.md">Commandes</a> · <a href="docs/03-problemes.md">Un problème ?</a> · <a href="#english">English</a></p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/status-stable-green">
-  <img src="https://img.shields.io/badge/version-3.1-blue">
-  <img src="https://img.shields.io/badge/Firebot-compatible-purple">
-  <img src="https://img.shields.io/badge/YTMDesktop-supported-red">
-</p>
+## Ce que ça fait
 
----
+- **`!sr titre artiste`** ou un lien YouTube : la musique s'ajoute juste après celle qui passe, puis ta playlist reprend.
+- **Points de chaîne** : demande simple, demande prioritaire, passage immédiat et skip.
+- **Points rendus tout seuls** quand la musique est introuvable, refusée, trop longue ou passée avant d'avoir commencé.
+- **Règles réglables** : durée max, nombre de demandes par viewer, mots interdits, ouverture et fermeture des demandes.
+- **Page de contrôle** : tape `!godasytm`, elle te dit ce qui marche et quoi corriger.
+- **Affichage OBS** : titre, demandeur et barre de progression.
+- **Ton propre visuel** : le bot écrit la musique en cours dans un fichier `nowplaying.json`, [dans le dossier de ton choix](docs/01-installation.md#5-affichage-obs-facultatif).
 
-# Features
+<p align="center"><img src="assets/page-controle.png" alt="La page de contrôle quand tout est prêt" width="640"></p>
 
-- Song Request via `!sr`
-- Priority SR system
-- Smart local queue system
-- YouTube / YouTube Music links support
-- Search by title + artist
-- Multi YouTube API Keys support
-- Smart retry system
-- Auto timeout recovery
-- Auto stuck song detection
-- Fake current detection
-- Auto skip protection
-- Playlist sync system
-- Dynamic SR reinjection
-- Anti duplicate queue system
-- Anti Shorts protection
-- Smart ghost song detection
-- Local queue priority sync
-- Current / next song commands
-- Playlist viewer
-- Full queue cleaner
-- Firebot compatible
-- YouTube Music Desktop compatible
+## Nouveau dans la V4
+
+- **Un seul fichier à installer.** Il crée les commandes, surveille la musique et gère les points de chaîne.
+- Plus de clé Google, plus de quota : la recherche passe par ton YouTube Music.
+- Une recherche plus juste (titre, artiste, versions officielles).
+- La file survit à une coupure de Firebot ou de YouTube Music.
+- La page de contrôle.
+
+## Il te faut
+
+- [Firebot](https://firebot.app) 5, connecté à ton compte Twitch
+- [YouTube Music (application de bureau)](https://github.com/pear-devs/pear-desktop/releases) avec l'extension « Serveur API »
+
+Les récompenses de points de chaîne demandent une chaîne Twitch Affiliée ou Partenaire. Les commandes marchent pour tout le monde.
+
+## English
+
+Twitch song requests played in your own YouTube Music desktop app, with no Google API key. In Firebot, open Settings > Plugins & Scripts, click Enable, then Install From File and pick `firebot/godas-song-request.js`. Turn on the "API Server" extension in YouTube Music (port 26538), then type `!godasytm` in your chat. Bot messages are in French.
 
 ---
 
-# What's New In V3.1
-
-V3.1 introduces a complete stability rewrite of the watcher system.
-
-New protections :
-
-```text
-✅ Fake current detection
-✅ Waiting timeout recovery
-✅ Auto reinjection system
-✅ Auto skip on stuck songs
-✅ Playlist change detection
-✅ Queue resync system
-✅ Better YTM Desktop compatibility
-✅ Invalid cache protection
-✅ Retry logic improvements
-✅ Anti duplicate queue system
-✅ Smart ghost song detection
-✅ Anti Shorts protection
-```
-
----
-
-# Intelligent Search System
-
-The system automatically analyzes :
-
-```text
-✅ Song title
-✅ Artist name
-✅ Official versions
-✅ Official audio
-✅ VEVO / official channels
-✅ YouTube Music links
-```
-
-Automatically avoids :
-
-```text
-❌ YouTube Shorts
-❌ sped up
-❌ slowed
-❌ remix
-❌ nightcore
-❌ live
-❌ karaoke
-❌ reactions
-❌ playlists
-❌ TikTok edits
-```
-
----
-
-# Why V3.1 ?
-
-Complete evolution of the old V3 architecture :
-
-```text
-❌ No unstable queue system
-❌ No broken fake current
-❌ No frozen SR
-❌ No dead playlist transitions
-❌ No duplicate insertions
-❌ No ghost songs
-```
-
-New architecture :
-
-```text
-✅ Smart local queue
-✅ Stable watcher system
-✅ Playlist synchronization
-✅ Dynamic reinjection
-✅ Better retry system
-✅ Automatic recovery
-✅ Firebot optimized
-✅ Stable queue handling
-```
-
----
-
-# Architecture
-
-```text
-Viewer
-   ↓
-Firebot
-   ↓
-GODAS Local Queue
-   ↓
-Watcher V3.1
-   ↓
-YouTube Music Desktop
-```
-
----
-
-# Commands
-
-```text
-!sr music          → Add a song
-!song              → Current song
-!next              → Next YTM song
-!playlist          → Show SR queue
-!skip              → Skip current song
-!prio music        → Priority SR
-!clear             → Clear queue
-```
-
----
-
-# Watcher V3.1 Protections
-
-```text
-✅ Detects fake current songs
-✅ Handles broken YTM queue states
-✅ Handles playlist changes
-✅ Auto retries failed SR
-✅ Auto skip impossible songs
-✅ Protects against frozen SR
-✅ Queue synchronization system
-✅ Anti duplicate insertion
-✅ Smart stuck detection
-```
-
----
-
-# Multi API Keys
-
-Supports multiple YouTube API Keys :
-
-```text
-✅ Automatic key rotation
-✅ Quota protection
-✅ Retry system
-✅ Massive SR capacity
-```
-
----
-
-# Compatibility
-
-```text
-✅ Firebot
-✅ YouTube Music Desktop
-✅ Companion Server
-```
-
----
-
-# Requirements
-
-```text
-- Firebot
-- YouTube Music Desktop
-- Companion Server enabled
-- Port 26538
-- YouTube API Keys
-```
-
----
-
-# Quick Installation
-
-## 1. Install YouTube Music Desktop
-
-Enable :
-
-```text
-Settings → Integrations → Companion Server
-```
-
-Default port :
-
-```text
-26538
-```
-
----
-
-## 2. Import Scripts Into Firebot
-
-Place all `.js` files inside your Firebot scripts folder.
-
----
-
-## 3. Run Setup
-
-Execute :
-
-```text
-godas_setup.js
-```
-
-Fill :
-
-```text
-- API Key 1
-- API Key 2
-- API Key 3
-- Host
-- Port
-```
-
----
-
-## 4. Start The Watcher
-
-Recommended :
-
-```text
-Every 5 seconds
-```
-
----
-
-# Troubleshooting
-
-Check :
-
-```text
-- YTM Desktop is running
-- Companion Server enabled
-- Port 26538 open
-- API Keys valid
-- Watcher enabled
-- Queue variables initialized
-```
-
----
-
-# Repository Structure
-
-```text
-scripts/
-├── godas_clear.js
-├── godas_next.js
-├── godas_playlist.js
-├── godas_prio.js
-├── godas_setup.js
-├── godas_skip.js
-├── godas_skip_prio.js
-├── godas_song.js
-├── godas_sr.js
-├── godas_watcher.js
-├── godas_ytm_config.json
-```
-
----
-
-# Technologies
-
-- Firebot
-- Node.js
-- JavaScript
-- YouTube Data API v3
-- YouTube Music Desktop
-
----
-
-# Credits
-
-Development :  
-Godas DEV
-
-Special thanks :  
-Twitch community testers
-
----
-
-<p align="center">
-  YTM Song Request System V3.1
-  <br>
-  Developed by <strong>Godas DEV</strong>
-  <br><br>
-  <img src="https://img.shields.io/badge/GODAS-DEV-00ff99?style=for-the-badge">
-</p>
+Projet indépendant, sans lien avec YouTube, Google, Twitch ou Firebot.
